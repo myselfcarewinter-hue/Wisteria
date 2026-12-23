@@ -1,0 +1,7 @@
+models/
+build/
+__pycache__/
+*.gguf
+*.exe
+*.o
+saved-chat*.md

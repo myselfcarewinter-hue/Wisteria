@@ -1,0 +1,50 @@
+{
+  "machine": "i5-13420H (4P+4E cores), 16 GB, Windows 11",
+  "model": "SmolLM2-135M",
+  "note": "tok/s. Prompt = 128 tokens in one batch, generation = 64 tokens one at a time.",
+  "ladder_q8_0": [
+    {"step": "Scalar", "threads": 1, "prompt": 81, "generation": 55},
+    {"step": "AVX2", "threads": 1, "prompt": 235, "generation": 95},
+    {"step": "AVX-VNNI", "threads": 1, "prompt": 246, "generation": 94},
+    {"step": "AVX-VNNI", "threads": 4, "prompt": 730, "generation": 259},
+    {"step": "AVX-VNNI", "threads": 8, "prompt": 859, "generation": 275}
+  ],
+  "vs_llamacpp_milestone5_plugged_in": [
+    {"type": "F32", "threads": 1, "prompt": [217.0, 423.9], "generation": [38.9, 37.9]},
+    {"type": "F32", "threads": 4, "prompt": [652.2, 1122.5], "generation": [80.3, 78.3]},
+    {"type": "F32", "threads": 8, "prompt": [710.8, 1394.9], "generation": [89.2, 80.8]},
+    {"type": "Q8_0", "threads": 1, "prompt": [243.5, 357.7], "generation": [93.5, 92.5]},
+    {"type": "Q8_0", "threads": 4, "prompt": [703.9, 963.3], "generation": [257.9, 238.4]},
+    {"type": "Q8_0", "threads": 8, "prompt": [811.1, 840.1], "generation": [276.9, 229.4]},
+    {"type": "Q4_0", "threads": 1, "prompt": [189.2, 522.5], "generation": [109.9, 139.3]},
+    {"type": "Q4_0", "threads": 4, "prompt": [559.6, 1408.8], "generation": [312.5, 342.7]},
+    {"type": "Q4_0", "threads": 8, "prompt": [612.0, 1501.6], "generation": [330.2, 350.9]}
+  ],
+  "batch_kernel_8_threads": [
+    {"type": "Q8_0", "prompt_before": 681, "prompt_after": 2083},
+    {"type": "Q4_0", "prompt_before": 574, "prompt_after": 2173}
+  ],
+  "vs_llamacpp": [
+    {"model": "SmolLM2-135M", "type": "F32", "threads": 1, "prompt": [188.8, 412.3], "generation": [31.6, 32.1]},
+    {"model": "SmolLM2-135M", "type": "F32", "threads": 4, "prompt": [604.4, 1061.6], "generation": [71.4, 67.5]},
+    {"model": "SmolLM2-135M", "type": "F32", "threads": 8, "prompt": [697.6, 1221.1], "generation": [71.4, 66.8]},
+    {"model": "SmolLM2-135M", "type": "Q8_0", "threads": 1, "prompt": [900.9, 313.4], "generation": [86.1, 68.2]},
+    {"model": "SmolLM2-135M", "type": "Q8_0", "threads": 4, "prompt": [2367.7, 676.3], "generation": [219.5, 234.3]},
+    {"model": "SmolLM2-135M", "type": "Q8_0", "threads": 8, "prompt": [2264.7, 690.1], "generation": [196.8, 212.1]},
+    {"model": "SmolLM2-135M", "type": "Q4_0", "threads": 1, "prompt": [866.8, 543.3], "generation": [106.4, 128.1]},
+    {"model": "SmolLM2-135M", "type": "Q4_0", "threads": 4, "prompt": [2289.0, 1220.8], "generation": [271.1, 349.0]},
+    {"model": "SmolLM2-135M", "type": "Q4_0", "threads": 8, "prompt": [2492.6, 1542.4], "generation": [269.8, 306.6]},
+    {"model": "Qwen2.5-Coder-7B", "type": "Q4_K_M", "threads": 4, "prompt": [47.5, 33.2], "generation": [7.8, 7.9]},
+    {"model": "Qwen2.5-Coder-7B", "type": "Q4_K_M", "threads": 8, "prompt": [53.2, 38.0], "generation": [9.2, 8.8]}
+  ],
+  "speculative_lookup_7b_battery": [
+    {"task": "repeat code with a change", "plain": 7.8, "guessing": 17.4},
+    {"task": "new code", "plain": 7.5, "guessing": 7.6},
+    {"task": "new prose", "plain": 7.9, "guessing": 7.4}
+  ],
+  "quality": [
+    {"type": "F32", "mb": 539.8, "perplexity": 14.213},
+    {"type": "Q8_0", "mb": 144.8, "perplexity": 14.216},
+    {"type": "Q4_0", "mb": 91.7, "perplexity": 17.353}
+  ]
+}
